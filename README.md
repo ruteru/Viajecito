@@ -11,6 +11,8 @@
 > [docs/SAFETY_REQUIREMENTS.md](docs/SAFETY_REQUIREMENTS.md#release-gates) are met.
 > Do not distribute builds of this project to the public before then.
 
+**Web site:** FAQ and technical documentation, in English and Spanish (GitHub Pages, built from `site/` and `docs/` by `npm run build:site`).
+
 ## What is Viajecito?
 
 An open-source mobile app (React Native + Expo, plain JavaScript) that lets riders and drivers find each other

@@ -65,3 +65,16 @@ The verification screen then offers "Usar identidad de ejemplo (solo desarrollo)
 (`src/ui/sample.js`). `npm run e2e:android` (`scripts/e2e-android.js`) drives a phone over adb through the screens and saves a picture of each into
 `e2e-screens/`; `npm run e2e:shrink` makes the small ones for `docs/screenshots/`. It stops if the phone is asleep, locked or showing another app, and it never
 types the PIN of the phone. It has not yet completed a full run in one go (the pictures in the README were taken screen by screen); fix what it reports.
+
+## The web site
+
+The site (FAQ and technical documentation, in English and Spanish) is plain static pages built by `npm run build:site` into `_site/` and published with GitHub Pages
+(`.github/workflows/pages.yml`; in the repository settings, Pages must use "GitHub Actions" as its source).
+
+- The English technical documentation **is** `docs/*.md`, rendered as it is: edit the document, not the site.
+- The home, the FAQ and the documentation index are in `site/content/en/` and `site/content/es/`. The Spanish summaries of the main documents are in
+  `site/content/es/docs/`, one file per English document with the same name, so the language switch lands on the equivalent page. A document with no
+  Spanish summary is linked in English from the Spanish index.
+- Write links between site pages as `.html`; `{{REPO}}` stands for the address of the repository.
+- The build fails on a link that leads nowhere (a page or a section), so a renamed heading or document is noticed in the pull request.
+- Nothing on the site calls another host (no fonts, no analytics), and the pages carry a content security policy that forbids it.

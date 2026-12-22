@@ -18,6 +18,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: The web site builds and every link of it leads somewhere
+        run: npm run build:site
       - name: No secret keys in the repository
         run: |
           if git ls-files | grep -E '\.(key|jks|keystore|p12|p8|mobileprovision)$'; then

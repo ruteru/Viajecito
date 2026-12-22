@@ -17,6 +17,7 @@
     "check:face": "tsx scripts/check-face-assets.js",
     "build:roads": "tsx scripts/build-roads.js",
     "make:logo": "python scripts/make-logo.py",
+    "build:site": "tsx scripts/build-site.js",
     "e2e:android": "tsx scripts/e2e-android.js",
     "e2e:shrink": "python scripts/shrink-screenshots.py"
   },
@@ -47,6 +48,7 @@
   "devDependencies": {
     "jest": "~30.5.2",
     "jest-expo": "~58.0.17",
+    "marked": "^18.4.4",
     "onnxruntime-web": "1.17.3",
     "prettier": "^3.10.3",
     "react-test-renderer": "19.3.0",

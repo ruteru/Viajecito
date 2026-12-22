@@ -57,3 +57,4 @@ contracts/types/
 # Road packs and OpenStreetMap extracts (large, built locally, published with their hash in src/routing/manifest.js)
 *.roads
 *.osm.pbf
+_site/

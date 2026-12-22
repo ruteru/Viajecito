@@ -1,0 +1,48 @@
+name: Web site (GitHub Pages)
+# One deployment for everything GitHub Pages serves: the site (FAQ and technical documentation, in English and Spanish) and, when it
+# exists, the signed registry. They have to ship together: a deployment replaces the whole site, so a separate registry-only deployment
+# would erase the pages. The registry is a second, independent distribution point for the SAME signed bytes: authority comes from the
+# quorum signatures, so a hijacked mirror can withhold the registry but never forge it.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'docs/**'
+      - 'assets/icon/**'
+      - 'scripts/build-site.js'
+      - 'registry/registry.bin'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: The registry (if any) is validly signed by the quorum
+        run: |
+          if [ -f registry/registry.bin ]; then npm run release -- verify --file registry/registry.bin; fi
+      - run: npm run build:site # fails on a link that leads nowhere
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

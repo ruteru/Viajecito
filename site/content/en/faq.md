@@ -2,13 +2,6 @@
 
 Short answers, with the document that has the detail. Everything here describes the project as it is today: a pre-alpha.
 
-- **The project**: [What is it?](#what-is-viajecito) · [Who owns it?](#who-owns-viajecito-and-does-it-cost-anything) · [Can I use it today?](#can-i-use-it-today) · [Is it legal?](#is-it-legal)
-- **Safety**: [Something goes wrong](#what-happens-if-something-goes-wrong-during-a-trip) · [Who is the driver?](#how-do-i-know-the-driver-is-who-they-say-they-are) · [Who verifies identities?](#who-verifies-identities) · [Minors](#can-minors-use-it)
-- **Privacy**: [What leaves my phone?](#what-data-leaves-my-phone) · [Location](#does-anyone-see-my-location) · [Camera and location](#why-does-it-ask-for-the-camera-and-my-location)
-- **How it works**: [Without servers](#how-can-it-work-without-servers) · [Relays](#what-is-a-relay-and-who-runs-them) · [Internet](#does-it-need-internet) · [Price](#how-is-the-price-decided)
-- **Payments**: [How do I pay?](#how-do-i-pay) · [Commission](#does-viajecito-take-a-commission) · [Not paying](#what-if-a-rider-does-not-pay) · [Prepaid model](#what-is-the-prepaid-payment-model)
-- **Contributing**: [Help](#how-can-i-help) · [Get paid](#can-i-be-paid-for-contributing) · [Security problem](#i-found-a-security-problem)
-
 ## The project
 
 ### What is Viajecito?

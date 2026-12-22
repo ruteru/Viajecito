@@ -45,6 +45,7 @@ const T = {
     status:
       'Pre-alpha: not for public use. There is no public build and the app does not match real people yet.',
     docsMenu: 'Documentation',
+    onThisPage: 'On this page',
     onlyEnglish: 'This document is in English only.',
     footer:
       'Viajecito is free software (MIT). No company, no foundation, no token, no ads, no fees. Nobody owns it and nobody is paid for it.',
@@ -59,6 +60,7 @@ const T = {
     status:
       'Pre-alfa: no es para uso público. No hay una versión pública y la app todavía no conecta a personas reales.',
     docsMenu: 'Documentación',
+    onThisPage: 'En esta página',
     onlyEnglish: 'Este documento está solo en inglés.',
     footer:
       'Viajecito es software libre (MIT). Sin empresa, sin fundación, sin token, sin publicidad, sin comisiones. Nadie es dueño y nadie cobra por esto.',
@@ -164,13 +166,19 @@ function rewriteHref(href, page) {
   return href;
 }
 
+/** Renders a page. Returns the HTML and the headings (sections and questions) the page's table of contents is made of. */
 function render(page) {
   const marked = new Marked({ gfm: true });
+  const headings = [];
   marked.use({
     renderer: {
       heading({ tokens, depth }) {
         const text = this.parser.parseInline(tokens);
+        const plain = text
+          .replace(/<[^>]+>/g, '')
+          .replace(/&#?\w+;/g, (e) => (e === '&amp;' ? '&' : ''));
         const id = slugify(text.replace(/<[^>]+>/g, '').replace(/&#?\w+;/g, ''));
+        if (depth === 2 || depth === 3) headings.push({ depth, id, text: plain });
         return `<h${depth} id="${id}">${text}<a class="anchor" href="#${id}" aria-label="link">#</a></h${depth}>\n`;
       },
     },
@@ -178,10 +186,11 @@ function render(page) {
       if (token.type === 'link') token.href = rewriteHref(token.href, page);
     },
   });
-  return marked
+  const html = marked
     .parse(page.md.replaceAll('{{REPO}}', REPO))
     .replace(/<table>/g, '<div class="table"><table>')
     .replace(/<\/table>/g, '</table></div>');
+  return { html, headings };
 }
 
 // ---- layout ------------------------------------------------------------------------------------------------------------------
@@ -194,7 +203,7 @@ function otherLanguage(page) {
   return page.kind === 'doc' ? `${other}/docs.html` : `${other}/index.html`;
 }
 
-function shell(page, body, { sidebar }) {
+function shell(page, { html: body, headings }, { sidebar }) {
   const t = T[page.lang];
   const root = rootOf(page.path);
   const here = (p) => p.path === page.path;
@@ -221,6 +230,13 @@ function shell(page, body, { sidebar }) {
         )
         .join('')}</ul></nav>`
     : '';
+  // the table of contents of the page: its sections and, in the FAQ, its questions
+  const hasToc = page.slug !== 'index' && headings.length >= 3;
+  const toc = hasToc
+    ? `<aside class="toc"><details open><summary>${esc(t.onThisPage)}</summary><ul>${headings
+        .map((h) => `<li class="d${h.depth}"><a href="#${h.id}">${esc(h.text)}</a></li>`)
+        .join('')}</ul></details></aside>`
+    : '';
   const alt = otherLanguage(page);
   const twin = alt.startsWith(page.lang === 'en' ? 'es/' : 'en/') && byPath.has(alt);
   const notice =
@@ -236,19 +252,22 @@ function shell(page, body, { sidebar }) {
   <title>${esc(page.title)} · Viajecito</title>
   <link rel="icon" href="${root}assets/favicon.png">
   <link rel="stylesheet" href="${root}assets/style.css">
-${twin ? `  <link rel="alternate" hreflang="${page.lang === 'en' ? 'es' : 'en'}" href="${root}${alt}">\n` : ''}</head>
+${twin ? `  <link rel="alternate" hreflang="${page.lang === 'en' ? 'es' : 'en'}" href="${root}${alt}">\n` : ''}${hasToc ? `  <script src="${root}assets/toc.js" defer></script>\n` : ''}</head>
 <body>
   <p class="status">${esc(t.status)}</p>
   <header>
+    <div class="bar">
     <a class="brand" href="${root}${page.lang}/index.html"><img src="${root}assets/logo.png" alt="" width="36" height="36"> Viajecito</a>
     <nav aria-label="main">
       ${nav}
       <a href="${REPO}">${esc(t.source)}</a>
       <a class="lang" href="${root}${alt}" hreflang="${page.lang === 'en' ? 'es' : 'en'}" lang="${page.lang === 'en' ? 'es' : 'en'}">${esc(t.other)}</a>
     </nav>
+    </div>
   </header>
-  <div class="layout${sidebar ? ' with-side' : ''}">
+  <div class="layout${sidebar ? ' with-side' : ''}${hasToc ? ' with-toc' : ''}">
     ${side}
+    ${toc}
     <main>
 ${notice}${body}
     </main>
@@ -274,6 +293,7 @@ for (const p of pages) {
 
 copyFileSync(join(ROOT, 'site', 'assets', 'style.css'), join(OUT, 'assets', 'style.css'));
 copyFileSync(join(ROOT, 'site', 'assets', 'lang.js'), join(OUT, 'assets', 'lang.js'));
+copyFileSync(join(ROOT, 'site', 'assets', 'toc.js'), join(OUT, 'assets', 'toc.js'));
 copyFileSync(join(ROOT, 'assets', 'icon', 'logo-256.png'), join(OUT, 'assets', 'logo.png'));
 copyFileSync(join(ROOT, 'assets', 'icon', 'favicon.png'), join(OUT, 'assets', 'favicon.png'));
 mkdirSync(join(OUT, 'assets', 'screenshots'), { recursive: true });

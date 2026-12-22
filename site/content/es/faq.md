@@ -2,13 +2,6 @@
 
 Respuestas cortas, con el documento que tiene el detalle. Todo describe el proyecto como está hoy: una versión pre-alfa.
 
-- **El proyecto**: [¿Qué es?](#que-es-viajecito) · [¿De quién es?](#de-quien-es-viajecito-y-cuesta-algo) · [¿Puedo usarla hoy?](#puedo-usarla-hoy) · [¿Es legal?](#es-legal)
-- **Seguridad**: [Si algo sale mal](#que-pasa-si-algo-sale-mal-durante-un-viaje) · [¿Quién es el conductor?](#como-se-que-el-conductor-es-quien-dice-ser) · [¿Quién verifica?](#quien-verifica-las-identidades) · [Menores](#pueden-usarla-menores)
-- **Privacidad**: [¿Qué sale de mi teléfono?](#que-datos-salen-de-mi-telefono) · [Ubicación](#alguien-ve-mi-ubicacion) · [Cámara y ubicación](#por-que-pide-la-camara-y-mi-ubicacion)
-- **Cómo funciona**: [Sin servidores](#como-puede-funcionar-sin-servidores) · [Relés](#que-es-un-rele-y-quien-los-maneja) · [Internet](#necesita-internet) · [Precio](#como-se-decide-el-precio)
-- **Pagos**: [¿Cómo pago?](#como-pago) · [Comisión](#viajecito-cobra-comision) · [Si no pagan](#que-pasa-si-un-pasajero-no-paga) · [Pago por adelantado](#que-es-el-modelo-de-pago-por-adelantado)
-- **Contribuir**: [Ayudar](#como-puedo-ayudar) · [Cobrar](#puedo-cobrar-por-contribuir) · [Falla de seguridad](#encontre-un-problema-de-seguridad)
-
 ## El proyecto
 
 ### ¿Qué es Viajecito?

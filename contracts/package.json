@@ -1,0 +1,15 @@
+{
+  "name": "viajecito-contracts",
+  "private": true,
+  "version": "0.0.1",
+  "description": "Reference trip escrow contract. NOT AUDITED. Do not deploy with real funds.",
+  "scripts": {
+    "test": "hardhat test"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^4.0.0",
+    "hardhat": "^3.25.0"
+  },
+  "type": "module"
+}

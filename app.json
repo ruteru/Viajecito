@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "Viajecito",
+    "slug": "viajecito",
+    "version": "0.0.1",
+    "orientation": "portrait",
+    "icon": "./assets/icon/logo.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "org.viajecito.app"
+    },
+    "android": {
+      "package": "org.viajecito.app",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "CAMERA",
+        "USE_BIOMETRIC",
+        "USE_FINGERPRINT"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/icon/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Viajecito uses your location to find rides and to share your live position with your trusted contacts during a trip."
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Viajecito usa tu rostro para confirmar que sos vos al abrir la app."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Viajecito usa la camara solo para verificar tu identidad: tu documento y tu cara. Las imagenes no salen de este telefono.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      "expo-asset"
+    ]
+  }
+}

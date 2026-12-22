@@ -1,0 +1,30 @@
+{
+  "domain": {
+    "name": "Viajecito TripEscrow",
+    "version": "1"
+  },
+  "types": {
+    "Ruling": [
+      {
+        "name": "id",
+        "type": "bytes32"
+      },
+      {
+        "name": "riderAmount",
+        "type": "uint256"
+      },
+      {
+        "name": "driverAmount",
+        "type": "uint256"
+      }
+    ]
+  },
+  "startTypes": {
+    "Start": [
+      {
+        "name": "id",
+        "type": "bytes32"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+name: Release
+# Runs when a version tag is pushed. A build can only be published if the registry (signed by the community
+# quorum, committed BEFORE the tag) already authorises exactly this source. Nobody can publish "just a build".
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+# NOTE: pin every `uses:` to a full commit SHA before the first real release.
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Registry must authorise THIS exact source (fails otherwise)
+        run: npm run release -- verify --file registry/registry.bin --source-hash
+      - name: Stamp build identity
+        run: |
+          # versionCode / version come from the tag, e.g. v0.3.0 → versionCode must match the registry entry
+          npm run release -- stamp --version-code "${VERSION_CODE:?set in the registry entry}" --version "${GITHUB_REF_NAME#v}"
+        env:
+          VERSION_CODE: ${{ vars.VERSION_CODE }}
+      # TODO(release engineering): build signed Android (AAB/APK) and iOS artifacts here (EAS or Gradle/Xcode),
+      # compute `npm run release -- hash <artifact>` for each and make sure they match the registry's artifact list.
+      - name: Publish registry (and artifacts) on the GitHub Release
+        run: gh release create "$GITHUB_REF_NAME" registry/registry.bin --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

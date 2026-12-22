@@ -1,0 +1,69 @@
+{
+  "name": "viajecito",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Serverless, community-owned ride-hailing for Argentina. Public safety first.",
+  "license": "MIT",
+  "main": "index.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "test": "jest",
+    "format": "prettier --write .",
+    "release": "tsx scripts/release.js",
+    "test:contracts": "cd contracts && npm test",
+    "relay": "tsx scripts/relay.js",
+    "check:face": "tsx scripts/check-face-assets.js",
+    "build:roads": "tsx scripts/build-roads.js",
+    "make:logo": "python scripts/make-logo.py",
+    "e2e:android": "tsx scripts/e2e-android.js",
+    "e2e:shrink": "python scripts/shrink-screenshots.py"
+  },
+  "dependencies": {
+    "@noble/ciphers": "^2.5.0",
+    "@noble/curves": "^2.5.1",
+    "@noble/hashes": "^2.5.1",
+    "expo": "^58.1.4",
+    "expo-asset": "~58.0.21",
+    "expo-brightness": "~58.0.3",
+    "expo-camera": "~58.0.15",
+    "expo-crypto": "~58.0.9",
+    "expo-dev-client": "~58.0.23",
+    "expo-device": "~58.0.5",
+    "expo-file-system": "~58.0.18",
+    "expo-image-manipulator": "~58.0.16",
+    "expo-local-authentication": "~58.0.3",
+    "expo-location": "~58.0.24",
+    "expo-secure-store": "~58.0.4",
+    "expo-status-bar": "~58.0.6",
+    "expo-text-extractor": "^2.0.0",
+    "jpeg-js": "^0.4.4",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-webview": "14.0.1"
+  },
+  "devDependencies": {
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.17",
+    "onnxruntime-web": "1.17.3",
+    "prettier": "^3.10.3",
+    "react-test-renderer": "19.3.0",
+    "tsx": "^4.23.16",
+    "ws": "^8.23.4"
+  },
+  "jest": {
+    "preset": "jest-expo",
+    "transformIgnorePatterns": [
+      "node_modules/(?!((jest-)?react-native|@react-native(-community)?|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@noble/.*))"
+    ],
+    "modulePathIgnorePatterns": [
+      "<rootDir>/contracts/node_modules",
+      "<rootDir>/contracts/artifacts",
+      "<rootDir>/contracts/cache"
+    ],
+    "forceExit": true,
+    "testTimeout": 60000
+  }
+}

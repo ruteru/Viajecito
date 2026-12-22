@@ -1,0 +1,10 @@
+{
+  "_comment": "TEMPLATE. Replace after the first key ceremony. Hashes are hex, 32 bytes. See docs/RELEASES.md.",
+  "seq": 1,
+  "issuedAt": 0,
+  "validDays": 30,
+  "minSafeVersionCode": 1,
+  "roots": { "threshold": 2, "signers": [] },
+  "platformCerts": { "android": [], "ios": [] },
+  "releases": []
+}

@@ -1,0 +1,14 @@
+# Face models and runtime
+
+Bundled files used by the on-device face check (`src/face/`). Nothing here is downloaded at run time and the app never sends a picture anywhere.
+
+| File                         | What                                                                                                                                                   | Source                                                                                                                       | License                                                  |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `yunet.onnx`                 | YuNet face detector with 5 landmarks (`face_detection_yunet_2023mar`)                                                                                  | https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet                                                   | MIT (`licenses/YUNET-MIT.txt`)                           |
+| `sface.onnx`                 | SFace face recognition, 128 numbers per face, int8 (`face_recognition_sface_2021dec_int8`)                                                             | https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface                                                 | Apache 2.0 (`licenses/SFACE-APACHE-2.0.txt`)             |
+| `fasv2.onnx`, `fasv1se.onnx` | MiniFASNet V2 and V1SE anti spoofing (is it a living face or a picture of one), from Minivision's Silent-Face-Anti-Spoofing, ONNX conversion by yakhyo | https://github.com/yakhyo/face-anti-spoofing (release `weights`), https://github.com/minivision-ai/Silent-Face-Anti-Spoofing | Apache 2.0 (`licenses/FACE-ANTISPOOFING-APACHE-2.0.txt`) |
+| `ort.js.txt`, `ort.wasm`     | ONNX Runtime Web 1.17.3 (`ort.wasm.min.js`, `ort-wasm-simd.wasm`), WebAssembly, no network                                                             | npm `onnxruntime-web@1.17.3`, `dist/`                                                                                        | MIT (`licenses/ONNXRUNTIME-MIT.txt`)                     |
+
+The SHA-256 of each file is pinned in `src/face/models.js`; the app refuses to run a file that differs, and a test checks them. To replace one, change the file, its hash there, and say why in the pull request.
+
+Training data of the models (MS1M and similar research sets) carries its own terms, separate from the model licenses above; the community should decide whether that is acceptable before a public release (docs/KYC.md, open decisions).

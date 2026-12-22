@@ -1,0 +1,29 @@
+name: Registry mirror (GitHub Pages)
+# Second, independent distribution point for the SAME signed bytes. Authority comes from the quorum signatures,
+# so a hijacked mirror can withhold the registry but never forge it.
+on:
+  push:
+    branches: [main]
+    paths: ['registry/registry.bin']
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run release -- verify --file registry/registry.bin
+      - run: mkdir _site && cp registry/registry.bin _site/registry.bin
+      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/deploy-pages@v4

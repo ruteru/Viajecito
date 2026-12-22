@@ -1,0 +1,43 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+# NOTE: pin every `uses:` to a full commit SHA before the first real release (supply-chain hygiene).
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: No secret keys in the repository
+        run: |
+          if git ls-files | grep -E '\.(key|jks|keystore|p12|p8|mobileprovision)$'; then
+            echo "secret key material is tracked by git"; exit 1
+          fi
+      - name: The committed registry (if any) is validly signed by the quorum
+        run: |
+          if [ -f registry/registry.bin ]; then npm run release -- verify --file registry/registry.bin; fi
+
+  contracts:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: contracts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: contracts/package-lock.json
+      - run: npm ci
+      - run: npm test
